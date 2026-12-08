@@ -31,6 +31,10 @@ h2{font-size:26px;margin-bottom:10px}
 .brand{display:flex;align-items:center;gap:14px}
 .logo{width:clamp(52px,7vw,68px);height:auto;flex:none;border-radius:14px;box-shadow:none}
 .top .by{margin:4px 0 0;font-size:14px;font-weight:600;opacity:.85}
+.top .lead{font-size:17px;max-width:72ch;margin:12px 0 10px;opacity:1}
+.how{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.how li{white-space:normal}
+.how b{font-weight:700}
 .top p{margin:6px 0 16px;max-width:64ch;opacity:.9}
 .setup{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
 .setup label{display:grid;gap:4px;font-size:14px;font-weight:500}
@@ -121,7 +125,8 @@ ol li{margin-bottom:8px}
 <path d="M67 52q4 3 8 0" fill="none" stroke="#16181b"/><path d="M66 45q5-3 10-1" fill="none" stroke="#16181b"/><path d="M83 34C72 28 58 30 50 38C46 42 44 47 44 52" fill="none" stroke="#16181b"/><path d="M50 57c-6-2-9 4-8 9c1 5 4 7 8 6" fill="none" stroke="#16181b"/><path d="M80 126C77 116 78 104 85 98V71A4.5 4.5 0 0 1 94 71V96H99A5 4.2 0 0 1 99 104.4A5 4.2 0 0 1 99 112.8A5 4.2 0 0 1 99 121.2C97 124 95 125 93 126Z" fill="#f4f3ef" stroke="#16181b"/>
 <path d="M94 104.4h5M94 112.8h5M84 110C88 107 93 107 94 104" fill="none" stroke="#16181b"/><g transform="rotate(-25 96 20)"><rect x="86" y="15" width="20" height="10" rx="5" fill="none" stroke="#16181b"/><circle cx="91" cy="20" r="1.8" fill="#16181b" stroke="none"/><circle cx="101" cy="20" r="1.8" fill="#16181b" stroke="none"/></g><circle cx="18" cy="30" r="1.9" fill="#16181b" stroke="none"/><circle cx="32" cy="14" r="1.9" fill="#16181b" stroke="none"/><circle cx="14" cy="100" r="1.9" fill="#16181b" stroke="none"/><circle cx="104" cy="112" r="1.9" fill="#16181b" stroke="none"/><circle cx="120" cy="104" r="1.9" fill="#16181b" stroke="none"/><circle cx="70" cy="14" r="1.9" fill="#16181b" stroke="none"/></g></svg><h1>Shhhift</h1></div>
   <p class="by">Created by EclecticBikes</p>
-  <p>Spin the cranks in one gear, record a few seconds at each adjuster setting, and let the readout tell you which position runs quietest.</p>
+  <p class="lead">A noisy drivetrain is a mis-set one. When the chain doesn't sit square on a cog or chainring it rubs, ticks and clatters, long before shifting feels wrong. Shhhift listens while you pedal and turns that noise into a number, so you can set rear and front derailleur indexing, limit screws and B-tension by measurement instead of by ear.</p>
+  <ul class="how"><li><b>Pick</b> the derailleur and the screw or barrel you're adjusting.</li><li><b>Follow</b> the turn-by-turn coach: which way to turn and how far.</li><li><b>Stop</b> on the quietest setting and record it.</li></ul>
   <div class="setup">
     <label>Test <select id="testSel"></select></label>
     <label>Derailleur <select id="comp"><option>Rear</option><option>Front</option></select></label>
