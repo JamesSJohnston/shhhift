@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shhhift</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="shhhift-icon-512.png">
+<meta name="theme-color" content="#f4f3ef">
+<meta name="claude:search" content="Shhhift, a bike workshop tool for tuning derailleur indexing and chainline by ear, with measurements. You record the drivetrain spinning at each barrel adjuster, limit screw or trim setting, and it scores each recording for noise and ticking, plots noise against setting as a tuning curve and says which position is quieter. Works like a workstand readout with a sound level meter, with a turn-direction guide for barrel adjusters and limit screws, and a live green or red cue showing whether the drivetrain is quieter or noisier than the best take.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%3CclipPath%20id%3D%22lgc%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22/%3E%3C/clipPath%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22%23f4f3ef%22/%3E%3Cg%20clip-path%3D%22url%28%23lgc%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M146.00%2C66.00%20L149.96%2C67.54%20L149.58%2C70.81%20L145.38%2C71.42%20L144.17%2C75.18%20L147.24%2C78.12%20L145.64%2C81.00%20L141.53%2C79.95%20L138.97%2C82.97%20L140.68%2C86.86%20L138.10%2C88.91%20L134.70%2C86.36%20L131.18%2C88.17%20L131.28%2C92.42%20L128.11%2C93.33%20L125.94%2C89.67%20L122.00%2C90.00%20L120.46%2C93.96%20L117.19%2C93.58%20L116.58%2C89.38%20L112.82%2C88.17%20L109.88%2C91.24%20L107.00%2C89.64%20L108.05%2C85.53%20L105.03%2C82.97%20L101.14%2C84.68%20L99.09%2C82.10%20L101.64%2C78.70%20L99.83%2C75.18%20L95.58%2C75.28%20L94.67%2C72.11%20L98.33%2C69.94%20L98.00%2C66.00%20L94.04%2C64.46%20L94.42%2C61.19%20L98.62%2C60.58%20L99.83%2C56.82%20L96.76%2C53.88%20L98.36%2C51.00%20L102.47%2C52.05%20L105.03%2C49.03%20L103.32%2C45.14%20L105.90%2C43.09%20L109.30%2C45.64%20L112.82%2C43.83%20L112.72%2C39.58%20L115.89%2C38.67%20L118.06%2C42.33%20L122.00%2C42.00%20L123.54%2C38.04%20L126.81%2C38.42%20L127.42%2C42.62%20L131.18%2C43.83%20L134.12%2C40.76%20L137.00%2C42.36%20L135.95%2C46.47%20L138.97%2C49.03%20L142.86%2C47.32%20L144.91%2C49.90%20L142.36%2C53.30%20L144.17%2C56.82%20L148.42%2C56.72%20L149.33%2C59.89%20L145.67%2C62.06Z%22%20fill%3D%22%23f4f3ef%22%20stroke%3D%22%2316181b%22/%3E%0A%3Cpath%20d%3D%22M139.00%2C66.00%20L142.44%2C67.50%20L141.96%2C70.68%20L138.22%2C71.08%20L136.72%2C74.50%20L138.96%2C77.52%20L136.94%2C80.03%20L133.51%2C78.51%20L130.50%2C80.72%20L130.92%2C84.46%20L127.93%2C85.63%20L125.71%2C82.59%20L122.00%2C83.00%20L120.50%2C86.44%20L117.32%2C85.96%20L116.92%2C82.22%20L113.50%2C80.72%20L110.48%2C82.96%20L107.97%2C80.94%20L109.49%2C77.51%20L107.28%2C74.50%20L103.54%2C74.92%20L102.37%2C71.93%20L105.41%2C69.71%20L105.00%2C66.00%20L101.56%2C64.50%20L102.04%2C61.32%20L105.78%2C60.92%20L107.28%2C57.50%20L105.04%2C54.48%20L107.06%2C51.97%20L110.49%2C53.49%20L113.50%2C51.28%20L113.08%2C47.54%20L116.07%2C46.37%20L118.29%2C49.41%20L122.00%2C49.00%20L123.50%2C45.56%20L126.68%2C46.04%20L127.08%2C49.78%20L130.50%2C51.28%20L133.52%2C49.04%20L136.03%2C51.06%20L134.51%2C54.49%20L136.72%2C57.50%20L140.46%2C57.08%20L141.63%2C60.07%20L138.59%2C62.29Z%22%20fill%3D%22%23d6e1f8%22%20stroke%3D%22%232f5fd0%22/%3E%0A%3Cpath%20d%3D%22M132.50%2C66.00%20L135.44%2C67.32%20L134.87%2C70.08%20L131.65%2C70.14%20L130.04%2C72.75%20L131.45%2C75.65%20L129.23%2C77.40%20L126.73%2C75.37%20L123.82%2C76.34%20L123.04%2C79.46%20L120.21%2C79.38%20L119.60%2C76.22%20L116.75%2C75.09%20L114.14%2C76.98%20L112.03%2C75.10%20L113.59%2C72.29%20L112.13%2C69.59%20L108.92%2C69.36%20L108.51%2C66.57%20L111.52%2C65.41%20L112.13%2C62.41%20L109.83%2C60.17%20L111.30%2C57.76%20L114.35%2C58.81%20L116.75%2C56.91%20L116.42%2C53.71%20L119.10%2C52.81%20L120.76%2C55.57%20L123.82%2C55.66%20L125.63%2C53.00%20L128.25%2C54.04%20L127.75%2C57.21%20L130.04%2C59.25%20L133.14%2C58.37%20L134.48%2C60.86%20L132.05%2C62.97Z%22%20fill%3D%22%23f4f3ef%22%20stroke%3D%22%2316181b%22/%3E%0A%3Ccircle%20cx%3D%22122%22%20cy%3D%2266%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2266%22%20r%3D%222.4%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Cpath%20d%3D%22M40%20124C40%20113%2036%20106%2032%2099C24%2087%2021%2070%2023%2055C25%2033%2042%2020%2061%2020C75%2020%2084%2029%2084%2041C84%2046%2083%2049%2084%2052L94%2065C95%2067%2093%2069%2088%2069L89%2073L87%2075C89%2076%2089%2080%2086%2081C87%2085%2086%2090%2080%2092C74%2093%2070%2097%2068%20104L67%20124%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%0A%3Cpath%20d%3D%22M67%2052q4%203%208%200%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M66%2045q5-3%2010-1%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M83%2034C72%2028%2058%2030%2050%2038C46%2042%2044%2047%2044%2052%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M50%2057c-6-2-9%204-8%209c1%205%204%207%208%206%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Cpath%20d%3D%22M80%20126C77%20116%2078%20104%2085%2098V71A4.5%204.5%200%200%201%2094%2071V96H99A5%204.2%200%200%201%2099%20104.4A5%204.2%200%200%201%2099%20112.8A5%204.2%200%200%201%2099%20121.2C97%20124%2095%20125%2093%20126Z%22%20fill%3D%22%23f4f3ef%22%20stroke%3D%22%2316181b%22/%3E%0A%3Cpath%20d%3D%22M94%20104.4h5M94%20112.8h5M84%20110C88%20107%2093%20107%2094%20104%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Cg%20transform%3D%22rotate%28-25%2096%2020%29%22%3E%3Crect%20x%3D%2286%22%20y%3D%2215%22%20width%3D%2220%22%20height%3D%2210%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%2316181b%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2220%22%20r%3D%221.8%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%2220%22%20r%3D%221.8%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2230%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2214%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%22100%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%22104%22%20cy%3D%22112%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22104%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2214%22%20r%3D%221.9%22%20fill%3D%22%2316181b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday workshop tool, precise and calm
+   IDEA a workstand readout: a sound meter beside a tuning curve you walk along, turn by turn
+   PICTURE noise vs adjuster position, error bars, the quietest setting ringed in signal yellow
+   COLOUR white ground, ink, anodised cobalt band, signal yellow for the best setting, brick for clipping
+   TYPE Barlow Condensed 700 + Barlow
+   LAYOUT laptop: cobalt band with title and test setup, then curve (left 2/3) and record panel (right); phone: title, curve, record, table */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceef1);--mute:light-dark(#5b616b,#9aa1ab);--rule:light-dark(#dfe2e6,#2a2e35);--panel:light-dark(#f4f5f7,#171a1f);--band:light-dark(#1638c9,#13287f);--bandink:#ffffff;--best:#ffcf1f;--bad:#c8371e;--line:light-dark(#1638c9,#7f9bff);--acw:light-dark(#d9640a,#ff9a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}
+h2{font-size:26px;margin-bottom:10px}
+.band{padding-block:clamp(20px,3vw,36px);padding-inline:max(4vw,16px)}
+.top{background:var(--band);color:var(--bandink)}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:clamp(52px,7vw,68px);height:auto;flex:none;border-radius:14px;box-shadow:none}
+.top .by{margin:4px 0 0;font-size:14px;font-weight:600;opacity:.85}
+.top p{margin:6px 0 16px;max-width:64ch;opacity:.9}
+.setup{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.setup label{display:grid;gap:4px;font-size:14px;font-weight:500}
+select,input,button{font:inherit;font-size:16px;border-radius:8px}
+select,input{min-height:44px;padding:8px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.top select,.top input{border-color:transparent}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--best);outline-offset:2px}
+.top button{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.verdict{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 10px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.panel label{display:grid;gap:4px;font-size:14px;font-weight:500;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 7em}
+.rec{width:100%;min-height:64px;font-size:20px;background:var(--bad);color:#fff;border:0;margin-top:6px}
+.rec.on{background:var(--ink);color:var(--bg)}
+.meter{height:14px;border-radius:7px;background:var(--rule);overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--line);transition:width .08s linear}
+.cue{margin:12px 0 4px;border-radius:10px;padding:12px 14px;border:1px solid var(--rule);background:var(--bg);display:flex;align-items:center;gap:12px;min-height:72px;transition:background .25s}
+.cue b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1;white-space:nowrap}
+.cue span{font-size:14px;line-height:1.3}
+.cue.q{background:#0f9d58;border-color:#0f9d58;color:#fff}
+.cue.n{background:#d93a1e;border-color:#d93a1e;color:#fff}
+.cue.s{background:#f2c200;border-color:#f2c200;color:#121417}
+.mon{width:100%;margin-top:8px}
+.mon.on{background:var(--ink);color:var(--bg)}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.gc{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--bg)}
+.gc.me{border:3px solid var(--line);padding:14px}
+.gc h3{font-size:22px;margin-bottom:2px}
+.gc .tag{font-size:14px;color:var(--line);font-weight:600;min-height:1.4em;margin:0}
+.gc svg.sch{width:100%;height:auto;display:block;margin:6px 0}
+.gc svg text{font-size:13px}
+.tr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;margin-top:10px;font-size:15px;line-height:1.4}
+.tr svg{width:44px;height:44px}
+.tr b{display:block}
+.gc .use{margin:12px 0 0;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px}
+#dirHint{font-size:14px;margin:-4px 0 10px;color:var(--line);font-weight:600}
+.coach{display:none;margin-top:12px;border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--bg)}
+.coach.show{display:block}
+.coach .cg{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.coach svg{width:56px;height:56px}
+.coach .ci{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;line-height:1.1;margin:0}
+.coach .cs{font-size:14px;margin:6px 0 0;color:var(--mute)}
+.coach .cw{font-size:14px;margin:6px 0 0;color:var(--bad);font-weight:600}
+.coach .cw:empty{display:none}
+.coach .cb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.coach .cb button{flex:1 1 8em}
+.coach .go{background:var(--line);color:#fff;border-color:var(--line)}
+.coach .hist{font-size:13px;color:var(--mute);margin:8px 0 0}
+.status{font-size:14px;color:var(--mute);min-height:2.6em;margin:0}
+.status.warn{color:var(--bad);font-weight:600}
+.up{display:block;margin-top:12px;font-size:14px}
+.up input{width:100%;min-height:auto;padding:8px;background:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:14px}
+th:first-child,td:first-child,td.n{text-align:left}
+td.n{white-space:normal;color:var(--mute)}
+tr.sel td{background:color-mix(in srgb,var(--line) 10%,transparent)}
+tr{cursor:pointer}
+.chip{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--best);border:2px solid var(--ink);vertical-align:-1px;margin-right:6px}
+td button{min-height:36px;padding:4px 10px;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig.sp{min-height:280px}
+ol{padding-left:1.2em;margin:0}
+ol li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mute)}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--rule);border-radius:12px}
+@media(max-width:860px){.main,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.meter i,.cue{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="brand"><svg class="logo" role="img" aria-label="Shhhift logo: a face with a finger to its lips, facing a cassette" viewBox="0 0 128 128"><clipPath id="lgc"><rect width="128" height="128" rx="28"/></clipPath><rect width="128" height="128" rx="28" fill="#f4f3ef"/><g clip-path="url(#lgc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M146.00,66.00 L149.96,67.54 L149.58,70.81 L145.38,71.42 L144.17,75.18 L147.24,78.12 L145.64,81.00 L141.53,79.95 L138.97,82.97 L140.68,86.86 L138.10,88.91 L134.70,86.36 L131.18,88.17 L131.28,92.42 L128.11,93.33 L125.94,89.67 L122.00,90.00 L120.46,93.96 L117.19,93.58 L116.58,89.38 L112.82,88.17 L109.88,91.24 L107.00,89.64 L108.05,85.53 L105.03,82.97 L101.14,84.68 L99.09,82.10 L101.64,78.70 L99.83,75.18 L95.58,75.28 L94.67,72.11 L98.33,69.94 L98.00,66.00 L94.04,64.46 L94.42,61.19 L98.62,60.58 L99.83,56.82 L96.76,53.88 L98.36,51.00 L102.47,52.05 L105.03,49.03 L103.32,45.14 L105.90,43.09 L109.30,45.64 L112.82,43.83 L112.72,39.58 L115.89,38.67 L118.06,42.33 L122.00,42.00 L123.54,38.04 L126.81,38.42 L127.42,42.62 L131.18,43.83 L134.12,40.76 L137.00,42.36 L135.95,46.47 L138.97,49.03 L142.86,47.32 L144.91,49.90 L142.36,53.30 L144.17,56.82 L148.42,56.72 L149.33,59.89 L145.67,62.06Z" fill="#f4f3ef" stroke="#16181b"/>
+<path d="M139.00,66.00 L142.44,67.50 L141.96,70.68 L138.22,71.08 L136.72,74.50 L138.96,77.52 L136.94,80.03 L133.51,78.51 L130.50,80.72 L130.92,84.46 L127.93,85.63 L125.71,82.59 L122.00,83.00 L120.50,86.44 L117.32,85.96 L116.92,82.22 L113.50,80.72 L110.48,82.96 L107.97,80.94 L109.49,77.51 L107.28,74.50 L103.54,74.92 L102.37,71.93 L105.41,69.71 L105.00,66.00 L101.56,64.50 L102.04,61.32 L105.78,60.92 L107.28,57.50 L105.04,54.48 L107.06,51.97 L110.49,53.49 L113.50,51.28 L113.08,47.54 L116.07,46.37 L118.29,49.41 L122.00,49.00 L123.50,45.56 L126.68,46.04 L127.08,49.78 L130.50,51.28 L133.52,49.04 L136.03,51.06 L134.51,54.49 L136.72,57.50 L140.46,57.08 L141.63,60.07 L138.59,62.29Z" fill="#d6e1f8" stroke="#2f5fd0"/>
+<path d="M132.50,66.00 L135.44,67.32 L134.87,70.08 L131.65,70.14 L130.04,72.75 L131.45,75.65 L129.23,77.40 L126.73,75.37 L123.82,76.34 L123.04,79.46 L120.21,79.38 L119.60,76.22 L116.75,75.09 L114.14,76.98 L112.03,75.10 L113.59,72.29 L112.13,69.59 L108.92,69.36 L108.51,66.57 L111.52,65.41 L112.13,62.41 L109.83,60.17 L111.30,57.76 L114.35,58.81 L116.75,56.91 L116.42,53.71 L119.10,52.81 L120.76,55.57 L123.82,55.66 L125.63,53.00 L128.25,54.04 L127.75,57.21 L130.04,59.25 L133.14,58.37 L134.48,60.86 L132.05,62.97Z" fill="#f4f3ef" stroke="#16181b"/>
+<circle cx="122" cy="66" r="7" fill="none" stroke="#16181b"/><circle cx="122" cy="66" r="2.4" fill="#16181b" stroke="none"/><path d="M40 124C40 113 36 106 32 99C24 87 21 70 23 55C25 33 42 20 61 20C75 20 84 29 84 41C84 46 83 49 84 52L94 65C95 67 93 69 88 69L89 73L87 75C89 76 89 80 86 81C87 85 86 90 80 92C74 93 70 97 68 104L67 124" fill="none" stroke="#16181b"/>
+<path d="M67 52q4 3 8 0" fill="none" stroke="#16181b"/><path d="M66 45q5-3 10-1" fill="none" stroke="#16181b"/><path d="M83 34C72 28 58 30 50 38C46 42 44 47 44 52" fill="none" stroke="#16181b"/><path d="M50 57c-6-2-9 4-8 9c1 5 4 7 8 6" fill="none" stroke="#16181b"/><path d="M80 126C77 116 78 104 85 98V71A4.5 4.5 0 0 1 94 71V96H99A5 4.2 0 0 1 99 104.4A5 4.2 0 0 1 99 112.8A5 4.2 0 0 1 99 121.2C97 124 95 125 93 126Z" fill="#f4f3ef" stroke="#16181b"/>
+<path d="M94 104.4h5M94 112.8h5M84 110C88 107 93 107 94 104" fill="none" stroke="#16181b"/><g transform="rotate(-25 96 20)"><rect x="86" y="15" width="20" height="10" rx="5" fill="none" stroke="#16181b"/><circle cx="91" cy="20" r="1.8" fill="#16181b" stroke="none"/><circle cx="101" cy="20" r="1.8" fill="#16181b" stroke="none"/></g><circle cx="18" cy="30" r="1.9" fill="#16181b" stroke="none"/><circle cx="32" cy="14" r="1.9" fill="#16181b" stroke="none"/><circle cx="14" cy="100" r="1.9" fill="#16181b" stroke="none"/><circle cx="104" cy="112" r="1.9" fill="#16181b" stroke="none"/><circle cx="120" cy="104" r="1.9" fill="#16181b" stroke="none"/><circle cx="70" cy="14" r="1.9" fill="#16181b" stroke="none"/></g></svg><h1>Shhhift</h1></div>
+  <p class="by">Created by EclecticBikes</p>
+  <p>Spin the cranks in one gear, record a few seconds at each adjuster setting, and let the readout tell you which position runs quietest.</p>
+  <div class="setup">
+    <label>Test <select id="testSel"></select></label>
+    <label>Derailleur <select id="comp"><option>Rear</option><option>Front</option></select></label>
+    <label>Adjusting <select id="adj"></select></label>
+    <label>Gear <input id="gear" size="9" placeholder="50×17"></label>
+    <label>Units <select id="unit"><option value="turns">turns</option><option value="clicks">clicks</option><option value="mm">mm</option></select></label>
+    <button id="newTest" type="button">New test</button>
+  </div>
+</header>
+
+<section class="band main">
+  <div>
+    <p class="verdict" id="verdict">Record two settings to compare them</p>
+    <p class="sub" id="verdictSub"></p>
+    <div class="fig" id="curveBox"><svg id="curve" role="img" aria-label="Noise level against adjuster setting"></svg></div>
+    <p class="note" id="sampleNote"></p>
+  </div>
+  <aside class="panel">
+    <h2>Record a setting</h2>
+    <div class="row">
+      <label>Setting <input id="set" type="number" step="0.25" value="0" inputmode="decimal"></label>
+      <label>Length <select id="dur"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="12">12 s</option></select></label>
+    </div>
+    <p id="dirHint"></p>
+    <label>Note <input id="note" placeholder="e.g. quarter turn out"></label>
+    <button class="rec" id="recBtn" type="button">Record</button>
+    <button class="mon" id="monBtn" type="button">Live monitor: guide me turn by turn</button>
+    <div class="coach" id="coach" aria-live="polite"><div class="cg"><div id="cIcon"></div><div><p class="ci" id="cMain"></p><p class="cs" id="cSub"></p></div></div><p class="cw" id="cWarn"></p><div class="cb"><button class="go" id="cDone" type="button">Done, I've turned it</button><button id="cSkip" type="button">Restart from here</button></div><p class="hist" id="cHist"></p></div>
+    <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
+    <div class="cue" id="cue" aria-live="polite"><b id="cueBig">—</b><span id="cueTxt">Green means quieter than your best take, red means noisier. It lights up while recording or monitoring.</span></div>
+    <p class="status" id="status">Keep the phone or laptop in the same spot for every take.</p>
+    <label class="up">Or analyse a recording you made (voice memo, .wav, .m4a, .mp3)
+      <input type="file" id="file" accept="audio/*" capture>
+    </label>
+  </aside>
+</section>
+
+<section class="band" style="padding-top:0" id="guide">
+  <h2>Which way to turn</h2>
+  <p class="note" style="margin-top:-4px">Viewed from behind the bike, drive side on the right. Look straight at the screw head, or at the barrel from the end the cable goes in. Clockwise in <b style="color:var(--line)">blue</b>, anti-clockwise in <b style="color:var(--acw)">orange</b>. This is the usual Shimano and SRAM layout; if your screws are marked differently, the marks win. Electronic groups use the app or micro-adjust buttons instead of a barrel.</p>
+  <div class="gd" id="gd"></div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>Takes</h2>
+  <div class="scroll"><table id="tbl"><thead><tr><th>Setting</th><th>Noise dB</th><th class="hide-s">± dB</th><th>Ticking</th><th>vs best</th><th class="hide-s">Note</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Noise is the A-weighted level from 250 Hz to 10 kHz, relative to the mic, so compare takes only within one test. Ticking is how far the loudest moments rise above the steady sound: high values mean the chain is clicking on a cog or chainring. Tap a row to compare its spectrum with the best take.</p>
+</section>
+
+<section class="band two" style="padding-top:0">
+  <div>
+    <h2>Where the noise sits</h2>
+    <div class="fig sp"><svg id="spec" role="img" aria-label="Spectrum of the best take and the selected take"></svg></div>
+    <p class="note" id="specNote"></p>
+  </div>
+  <div>
+    <h2>Getting a fair comparison</h2>
+    <ol>
+      <li>Put the bike in a stand or on a trainer and pick the gear that is noisy. For indexing, a middle cog shows it best; for limits and trim, use the extreme cross gears.</li>
+      <li>Fix the mic about 30 cm from the derailleur and don't move it between takes. Turn off other noise sources.</li>
+      <li>Pedal at the same cadence every time; a cadence beat or metronome helps. Let the chain settle for a couple of seconds before the take starts.</li>
+      <li>Change one thing per take. Record the setting as an offset from where you started: +0.25 is a quarter turn out on a barrel adjuster.</li>
+      <li>Walk in the quieter direction until the noise rises again, then settle on the bottom of the curve. If two takes are too close to call, record both again.</li>
+    </ol>
+    <p class="note" id="micNote"></p>
+    <button id="reset" type="button">Delete this test</button>
+  </div>
+</section>
+<footer class="band" style="padding-top:0;font-size:14px;color:var(--mute)">Shhhift · Created by EclecticBikes</footer>
+
+<script>
+{
+const ADJ={Rear:["Barrel adjuster / cable tension","High limit screw","Low limit screw","B-tension screw"],Front:["Cable tension / trim","High limit screw","Low limit screw","Cage height or angle"]};
+const KEY="dnt.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BANDS=[];for(let f=200;f<=10000;f*=Math.pow(2,1/3))BANDS.push(f);
+const audioUrls={};
+let state,selId=null;
+
+function sampleTest(){
+  const pts=[[-0.5,-36.1,.35,13.8],[-0.25,-38.4,.3,9.6],[0,-39.6,.28,7.9],[0.25,-41.2,.25,5.1],[0.5,-40.6,.3,6.2],[0.75,-37.9,.33,11.4]];
+  return {id:"sample",sample:true,comp:"Rear",adj:ADJ.Rear[0],gear:"50×17",unit:"turns",trials:pts.map(([s,l,se,imp],i)=>({id:"s"+i,set:s,note:i==3?"quietest by ear too":"",lvl:l,se,imp,peak:-14,spec:BANDS.map((f,k)=>-62+18*Math.exp(-((Math.log2(f/2200))**2)/1.2)+(l+41.2)*(f>1500&&f<6000?1.6:.4)-k*.25),t:Date.now()-(6-i)*60000}))};
+}
+function load(){try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!state||!state.tests||!state.tests.length)state={tests:[sampleTest()],cur:"sample"}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const cur=()=>state.tests.find(t=>t.id===state.cur)||state.tests[0];
+
+/* ---------- analysis ---------- */
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+  for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*cr-im[q]*ci,ti=re[q]*ci+im[q]*cr;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}}
+function aw(f){const f2=f*f,r=(12194**2*f2*f2)/((f2+20.6**2)*Math.sqrt((f2+107.7**2)*(f2+737.9**2))*(f2+12194**2));return r*r*1.585}
+function analyse(x,sr){
+  const N=2048,hop=1024,trim=Math.floor(sr*.5),start=trim,end=x.length-trim;
+  if(end-start<sr*2)throw new Error("Recording is too short: give it at least 3 seconds.");
+  let peak=0;for(let i=start;i<end;i++)peak=Math.max(peak,Math.abs(x[i]));
+  const win=new Float64Array(N).map((_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
+  const wts=new Float64Array(N/2),bi=new Int16Array(N/2).fill(-1);
+  for(let k=1;k<N/2;k++){const f=k*sr/N;if(f>=250&&f<=10000)wts[k]=aw(f);for(let b=0;b<BANDS.length;b++){const lo=BANDS[b]/Math.pow(2,1/6),hi=BANDS[b]*Math.pow(2,1/6);if(f>=lo&&f<hi){bi[k]=b;break}}}
+  const frames=[],spec=new Float64Array(BANDS.length);let nf=0;
+  const re=new Float64Array(N),im=new Float64Array(N);
+  for(let s=start;s+N<=end;s+=hop){for(let i=0;i<N;i++){re[i]=x[s+i]*win[i];im[i]=0}fft(re,im);let e=0;
+    for(let k=1;k<N/2;k++){const p=(re[k]**2+im[k]**2)/(N*N);e+=p*wts[k];if(bi[k]>=0)spec[bi[k]]+=p}frames.push({e,t:s/sr});nf++}
+  const db=e=>10*Math.log10(e+1e-14);
+  const secs={};frames.forEach(f=>{const k=Math.floor(f.t);(secs[k]=secs[k]||[]).push(f.e)});
+  const chunks=Object.values(secs).filter(a=>a.length>=Math.floor(sr/hop*.6)).map(a=>db(a.reduce((p,c)=>p+c,0)/a.length));
+  const mean=frames.reduce((p,f)=>p+f.e,0)/frames.length,lvl=db(mean);
+  const m=chunks.reduce((p,c)=>p+c,0)/chunks.length,sd=Math.sqrt(chunks.reduce((p,c)=>p+(c-m)**2,0)/Math.max(1,chunks.length-1));
+  const fd=frames.map(f=>db(f.e)).sort((a,b)=>a-b),q=p=>fd[Math.min(fd.length-1,Math.floor(p*fd.length))];
+  return {lvl:+lvl.toFixed(2),se:+Math.max(.1,sd/Math.sqrt(chunks.length)).toFixed(2),imp:+(q(.97)-q(.5)).toFixed(1),peak:+(20*Math.log10(peak+1e-9)).toFixed(1),spec:Array.from(spec,v=>+db(v/nf).toFixed(1))};
+}
+
+function quickLevel(x,sr){const N=2048;let e=0,n=0;const re=new Float64Array(N),im=new Float64Array(N);
+  for(let s=0;s+N<=x.length;s+=N){for(let i=0;i<N;i++){re[i]=x[s+i]*(.5-.5*Math.cos(2*Math.PI*i/(N-1)));im[i]=0}fft(re,im);
+    for(let k=1;k<N/2;k++){const f=k*sr/N;if(f>=250&&f<=10000)e+=(re[k]**2+im[k]**2)/(N*N)*aw(f)}n++}
+  return n?10*Math.log10(e/n+1e-14):null}
+function cue(lvl,final){const t=cur(),best=t.sample?null:ranked(t)[0],c=$("cue"),u=t.unit;
+  if(lvl==null){c.className="cue";$("cueBig").textContent="—";return}
+  if(!best){c.className="cue";$("cueBig").textContent=lvl.toFixed(1)+" dB";$("cueTxt").textContent=final?"First take saved. The next ones are compared with it.":"No take saved yet in this test, so nothing to compare with. Record your starting setting first.";return}
+  const d=lvl-best.lvl,f=(best.set>0?"+":"")+best.set+" "+u,tol=Math.max(.5,2*best.se);
+  c.className="cue "+(d<-tol?"q":d>tol?"n":"s");
+  $("cueBig").textContent=(d>0?"+":"")+d.toFixed(1)+" dB";
+  $("cueTxt").textContent=(d<-tol?"Quieter":d>tol?"Noisier":"About the same as")+(d<-tol||d>tol?" than":"")+` your best take (${f})`+(final?". This take is saved.":", live.")}
+/* ---------- direction guide ---------- */
+const GUIDE=[
+ {k:"Rear|0",cwOut:true,t:"Rear barrel adjuster",kind:"rear",plus:"acw",cw:["Cable looser","Derailleur moves out, toward the smaller cogs."],acw:["Cable tighter","Derailleur moves in, toward the bigger cogs."],use:"Slow or noisy shift up to a bigger cog: anti-clockwise. Slow shift down to a smaller cog, or the chain grinds against the next bigger cog: clockwise. Work in quarter turns."},
+ {k:"Rear|1",cwOut:false,t:"Rear high limit (H)",kind:"rear",plus:"cw",cw:["Less travel out","Stops the derailleur further in, away from the dropout."],acw:["More travel out","Lets it reach further out, past the smallest cog."],use:"Set in the smallest cog with the cable slack: the upper pulley sits right under that cog. Won't drop onto the smallest cog, or rattles there: anti-clockwise. Chain overshoots into the frame: clockwise."},
+ {k:"Rear|2",cwOut:true,t:"Rear low limit (L)",kind:"rear",plus:"cw",cw:["Less travel in","Stops the derailleur further out, away from the spokes."],acw:["More travel in","Lets it reach further in, toward the spokes."],use:"Set in the biggest cog: the upper pulley sits right under it. Won't climb onto the biggest cog: anti-clockwise, a little at a time. Any sign of the chain or cage touching the spokes: clockwise, straight away."},
+ {k:"Rear|3",t:"Rear B-tension",kind:"gap",plus:"cw",cw:["Bigger gap","Pushes the upper pulley down, away from the cogs."],acw:["Smaller gap","Lets the upper pulley come up, closer to the cogs."],use:"Check in the biggest cog. Pulley clatters against the cog teeth: clockwise. Shifts feel vague or slow across the cassette: anti-clockwise. Use the maker's gap or gauge, often about 5 to 6 mm."},
+ {k:"Front|0",cwOut:false,t:"Front cable barrel",kind:"front",plus:"acw",cw:["Cable looser","Cage moves in, toward the small ring."],acw:["Cable tighter","Cage moves out, toward the big ring."],use:"In the big ring, the inner cage plate rubs in the bigger cogs, or the shift up is slow: anti-clockwise. Slow drop to the small ring: clockwise. The barrel is in-line on the cable or on the shifter."},
+ {k:"Front|1",cwOut:false,t:"Front high limit (H)",kind:"front",plus:"cw",cw:["Less travel out","Stops the cage further in."],acw:["More travel out","Lets the cage swing further out."],use:"Set in the big ring and smallest cog: the outer plate sits about 0.5 to 1 mm from the chain. Outer plate rubs, or it won't lift onto the big ring: anti-clockwise. Chain drops off the outside: clockwise."},
+ {k:"Front|2",cwOut:true,t:"Front low limit (L)",kind:"front",plus:"cw",cw:["Less travel in","Stops the cage further out, away from the frame."],acw:["More travel in","Lets the cage come further in."],use:"Set in the small ring and biggest cog: the inner plate sits just clear of the chain. Inner plate rubs, or the chain drops inside onto the frame: clockwise. Won't drop to the small ring: anti-clockwise."}];
+const dial=(dir,col)=>{const cw=dir==="cw";return `<svg viewBox="0 0 44 44" aria-label="${cw?"clockwise":"anti-clockwise"}"><circle cx="22" cy="22" r="11" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><line x1="15" y1="22" x2="29" y2="22" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="${cw?"M8 14 A16 16 0 0 1 30 7":"M36 14 A16 16 0 0 0 14 7"}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/><path d="${cw?"M30 7 l-7 -3 m7 3 l-4 6":"M14 7 l7 -3 m-7 3 l4 6"}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/></svg>`};
+function sch(g){
+  const ar=(x1,x2,y,col)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3"/><path d="M${x2} ${y} l${x2>x1?-8:8} -6 v12z" fill="${col}"/>`;
+  if(g.kind==="gap"){let c="";for(let i=0;i<4;i++)c+=`<rect x="${40+i*22}" y="${18+i*8}" width="8" height="${70-i*16}" rx="2" fill="var(--rule)" stroke="var(--ink)"/>`;
+    return `<svg class="sch" viewBox="0 0 260 130">${c}<circle cx="60" cy="110" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><line x1="44" y1="90" x2="44" y2="99" stroke="var(--ink)" stroke-dasharray="2 2"/><text x="78" y="114">upper pulley</text>
+    <line x1="200" y1="40" x2="200" y2="92" stroke="var(--line)" stroke-width="3"/><path d="M200 100 l-6 -9 h12z" fill="var(--line)"/><text x="212" y="70" fill="var(--line)">CW</text>
+    <line x1="232" y1="100" x2="232" y2="48" stroke="var(--acw)" stroke-width="3"/><path d="M232 40 l-6 9 h12z" fill="var(--acw)"/><text x="182" y="124" fill="var(--acw)">ACW</text><text x="40" y="12">biggest cog</text></svg>`}
+  let c="",lbl;
+  if(g.kind==="rear"){for(let i=0;i<9;i++){const h=96-i*7;c+=`<rect x="${46+i*14}" y="${58-h/2}" width="7" height="${h}" rx="2" fill="var(--rule)" stroke="var(--ink)"/>`}
+    c+=`<rect x="20" y="8" width="8" height="100" fill="var(--mute)" opacity=".5"/><text x="8" y="122">spokes</text><text x="160" y="122" text-anchor="end">big → small</text>`;lbl=["in","out"]}
+  else{c=`<rect x="36" y="8" width="14" height="100" rx="3" fill="var(--mute)" opacity=".5"/><text x="20" y="122">frame</text><rect x="94" y="26" width="9" height="64" rx="2" fill="var(--rule)" stroke="var(--ink)"/><rect x="128" y="10" width="9" height="96" rx="2" fill="var(--rule)" stroke="var(--ink)"/><path d="M84 4 v26 M148 4 v26 M84 4 H148" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="150" y="122" text-anchor="end">small · big ring</text>`;lbl=["in","out"]}
+  const cwOut=g.cwOut;
+  const yA=66,yB=96,cx=212;
+  return `<svg class="sch" viewBox="0 0 260 130">${c}${cwOut?ar(cx-26,cx+26,yA,"var(--line)"):ar(cx+26,cx-26,yA,"var(--line)")}<text x="${cx}" y="${yA-12}" text-anchor="middle" fill="var(--line)">CW: ${cwOut?lbl[1]:lbl[0]}</text>${cwOut?ar(cx+26,cx-26,yB,"var(--acw)"):ar(cx-26,cx+26,yB,"var(--acw)")}<text x="${cx}" y="${yB+22}" text-anchor="middle" fill="var(--acw)">ACW: ${cwOut?lbl[0]:lbl[1]}</text></svg>`}
+const gkey=t=>t.comp+"|"+ADJ[t.comp].indexOf(t.adj);
+const gfor=t=>GUIDE.find(g=>g.k===gkey(t));
+function turnWords(t,delta){const g=gfor(t);if(!g||t.unit!=="turns"||!delta)return "";const dir=(delta>0)===(g.plus==="acw")?"anti-clockwise":"clockwise",a=Math.abs(delta);
+  return ` (${a===.25?"a quarter":a===.5?"half a":a===1?"one":a} turn ${dir} from there)`}
+function renderGuide(){const t=cur(),k=gkey(t);
+  $("gd").innerHTML=GUIDE.map(g=>`<div class="gc${g.k===k?" me":""}"><h3>${g.t}</h3><p class="tag">${g.k===k?"You're adjusting this":""}</p>${sch(g)}<div class="tr">${dial("cw","var(--line)")}<div><b>Clockwise: ${g.cw[0]}</b>${g.cw[1]}</div></div><div class="tr">${dial("acw","var(--acw)")}<div><b>Anti-clockwise: ${g.acw[0]}</b>${g.acw[1]}</div></div><p class="use">${g.use}</p></div>`).join("");
+  const g=gfor(t);$("dirHint").textContent=g?(t.unit==="turns"?`+0.25 = a quarter turn ${g.plus==="acw"?"anti-clockwise":"clockwise"} (${(g.plus==="acw"?g.acw:g.cw)[0].toLowerCase()}); minus is ${g.plus==="acw"?"clockwise":"anti-clockwise"}.`:`+ = ${g.plus==="acw"?"anti-clockwise":"clockwise"}, minus = ${g.plus==="acw"?"clockwise":"anti-clockwise"}.`):"Pick a positive direction and stick to it.";}
+/* ---------- verdict ---------- */
+function ranked(t){return [...t.trials].sort((a,b)=>a.lvl-b.lvl)}
+function verdict(t){
+  const r=ranked(t),u=t.unit;
+  if(r.length<2)return [r.length?"One take in. Change the setting and record again":"Record two settings to compare them",r.length?"The curve appears once there are two settings.":"Start at your current setting, entered as 0."];
+  const [a,b]=r,d=b.lvl-a.lvl,ci=2*Math.sqrt(a.se**2+b.se**2);
+  const fmt=v=>(v>0?"+":"")+v+" "+u;
+  let head,sub;
+  if(a.set===b.set){head=`Quietest at ${fmt(a.set)}`;sub="Your two quietest takes are at the same setting, which is a good sign it is real."}
+  else if(d>ci&&d>=.5){head=`${fmt(a.set)} is quieter than ${fmt(b.set)} by ${d.toFixed(1)} dB`;sub=`That gap is bigger than the take-to-take wobble (±${ci.toFixed(1)} dB), so it is a real difference.`}
+  else{head=`${fmt(a.set)} and ${fmt(b.set)} are too close to call`;sub=`They differ by ${d.toFixed(1)} dB, inside the ±${ci.toFixed(1)} dB wobble. Record both again, or settle between them.`}
+  const sets=[...new Set(t.trials.map(x=>x.set))].sort((x,y)=>x-y);
+  if(sets.length>=2){const step=Math.min(...sets.slice(1).map((s,i)=>s-sets[i]));
+    if(a.set===sets[0])sub+=` The quietest is the lowest setting you tried: try ${fmt(+(a.set-step).toFixed(3))} next${turnWords(t,-step)}.`;
+    else if(a.set===sets[sets.length-1])sub+=` The quietest is the highest setting you tried: try ${fmt(+(a.set+step).toFixed(3))} next${turnWords(t,step)}.`;
+    else sub+=" Settings either side are noisier, so you are at the bottom of the curve.";}
+  if(a.imp>=10)sub+=" It still ticks noticeably; check the other screws or the hanger alignment.";
+  return [head,sub];
+}
+
+/* ---------- drawing ---------- */
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function drawCurve(){
+  const s=$("curve"),W=s.clientWidth,H=s.clientHeight,t=cur(),tr=t.trials;
+  if(!tr.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)">Takes will plot here: setting across, noise up the side</text>`;return}
+  const L=W<520?44:56,R=18,T=28,B=46,best=ranked(t)[0];
+  let xs=tr.map(d=>d.set),x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0-=.5;x1+=.5}const px=(x1-x0)*.08;x0-=px;x1+=px;
+  let y0=Math.min(...tr.map(d=>d.lvl-2*d.se)),y1=Math.max(...tr.map(d=>d.lvl+2*d.se));y0=Math.floor(y0-.5);y1=Math.ceil(y1+.5);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+  const ys=Math.max(1,Math.ceil((y1-y0)/6));let g="";
+  for(let v=y0;v<=y1;v+=ys)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  const sets=[...new Set(xs)].sort((a,b)=>a-b),every=W<520&&sets.length>5?2:1;
+  sets.forEach((v,i)=>{if(i%every)return;g+=`<text x="${X(v)}" y="${H-B+22}" text-anchor="middle">${v>0?"+":""}${v}</text>`});
+  g+=`<text x="${W-R}" y="${H-6}" text-anchor="end" fill="var(--mute)">setting (${esc(t.unit)})</text><text x="${L}" y="${T-10}" fill="var(--mute)">noise dB, higher is louder</text>`;
+  const avg=sets.map(v=>{const a=tr.filter(d=>d.set===v);return [v,a.reduce((p,d)=>p+d.lvl,0)/a.length]});
+  g+=`<polyline fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" points="${avg.map(([v,l])=>X(v)+","+Y(l)).join(" ")}"/>`;
+  tr.forEach(d=>{const cx=X(d.set),isB=d===best,sel=d.id===selId;
+    g+=`<line x1="${cx}" x2="${cx}" y1="${Y(d.lvl-2*d.se)}" y2="${Y(d.lvl+2*d.se)}" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/>`;
+    g+=`<circle cx="${cx}" cy="${Y(d.lvl)}" r="${isB?11:7}" fill="${isB?"var(--best)":d.peak>-1?"var(--bad)":"var(--bg)"}" stroke="${sel?"var(--line)":"var(--ink)"}" stroke-width="${sel?4:2.5}"/>`});
+  const by=Y(best.lvl),lab=`quietest ${best.lvl.toFixed(1)} dB`,right=X(best.set)<W*.6;
+  g+=`<text x="${X(best.set)+(right?16:-16)}" y="${by+30}" text-anchor="${right?"start":"end"}" font-weight="600">${lab}</text>`;
+  s.innerHTML=g;
+}
+function drawSpec(){
+  const s=$("spec"),W=s.clientWidth,H=s.clientHeight,t=cur(),best=ranked(t)[0],sel=t.trials.find(d=>d.id===selId)||t.trials[t.trials.length-1];
+  if(!best){s.innerHTML="";$("specNote").textContent="";return}
+  const L=44,R=12,T=16,B=36,all=[...best.spec,...sel.spec];const y1=Math.ceil(Math.max(...all)/5)*5,y0=y1-40;
+  const X=i=>L+i/(BANDS.length-1)*(W-L-R),Y=v=>T+(y1-Math.max(y0,v))/(y1-y0)*(H-T-B);
+  let g="";for(let v=y0;v<=y1;v+=10)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  [250,500,1000,2000,4000,8000].forEach(f=>{const i=Math.log(f/BANDS[0])/Math.log(Math.pow(2,1/3));g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${f<1000?f:f/1000+"k"}</text>`});
+  const path=sp=>sp.map((v,i)=>X(i)+","+Y(v)).join(" ");
+  if(sel!==best)g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" points="${path(sel.spec)}"/>`;
+  g+=`<polyline fill="none" stroke="var(--line)" stroke-width="3" points="${path(best.spec)}"/>`;
+  s.innerHTML=g;
+  const u=t.unit,f=v=>(v>0?"+":"")+v+" "+u;
+  if(sel===best){$("specNote").textContent=`Solid line: the quietest take (${f(best.set)}). Tap another row to overlay it, dashed.`;return}
+  let mx=0,mi=0;sel.spec.forEach((v,i)=>{if(v-best.spec[i]>mx){mx=v-best.spec[i];mi=i}});
+  const hz=BANDS[mi]<1000?Math.round(BANDS[mi])+" Hz":(BANDS[mi]/1000).toFixed(1)+" kHz";
+  $("specNote").textContent=`Solid: quietest take (${f(best.set)}). Dashed: ${f(sel.set)}, which is ${mx.toFixed(1)} dB louder around ${hz}. Chain-on-cog clatter usually lands between 2 and 6 kHz.`;
+}
+function render(){
+  const t=cur();
+  $("testSel").innerHTML=state.tests.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc((x.sample?"Example: ":"")+x.comp+" · "+x.adj.split(" ")[0]+" "+(x.adj.split(" ")[1]||"")+(x.gear?" · "+x.gear:""))}</option>`).join("");
+  $("comp").value=t.comp;$("adj").innerHTML=ADJ[t.comp].map(a=>`<option${a===t.adj?" selected":""}>${esc(a)}</option>`).join("");
+  $("gear").value=t.gear||"";$("unit").value=t.unit;$("set").step=t.unit==="clicks"?1:t.unit==="mm"?.5:.25;
+  const [h,s]=verdict(t);$("verdict").textContent=h;$("verdictSub").textContent=s;
+  $("sampleNote").textContent=t.sample?"Example readings, so you can see how a barrel adjuster sweep looks. Press New test to start your own.":"";
+  const r=ranked(t),best=r[0],tb=$("tbl").tBodies[0];
+  tb.innerHTML=t.trials.length?[...t.trials].sort((a,b)=>a.set-b.set).map(d=>`<tr data-id="${esc(d.id)}" class="${d.id===selId?"sel":""}"><td>${d===best?'<span class="chip"></span>':""}${d.set>0?"+":""}${d.set} ${esc(t.unit)}</td><td>${d.lvl.toFixed(1)}</td><td class="hide-s">${d.se.toFixed(1)}</td><td>${d.imp.toFixed(1)}</td><td>${d===best?"best":"+"+(d.lvl-best.lvl).toFixed(1)}</td><td class="n hide-s">${esc(d.note||"")}${d.peak>-1?' <b style="color:var(--bad)">clipped</b>':""}</td><td>${audioUrls[d.id]?`<button data-play="${esc(d.id)}" type="button">Play</button> `:""}<button data-del="${esc(d.id)}" type="button" aria-label="Delete take">✕</button></td></tr>`).join(""):`<tr><td colspan="7"><div class="empty">No takes yet. Enter 0 for your starting setting and press Record.</div></td></tr>`;
+  drawCurve();drawSpec();renderGuide();
+}
+
+/* ---------- adding takes ---------- */
+function addTrial(res,blobUrl){
+  let t=cur();if(t.sample){newTest();t=cur()}
+  const d={id:Date.now().toString(36),set:+$("set").value||0,note:$("note").value.trim(),t:Date.now(),...res};
+  cue(d.lvl,true);t.trials.push(d);if(blobUrl)audioUrls[d.id]=blobUrl;selId=d.id;save();render();
+  const st=$("status");st.className="status"+(d.peak>-1?" warn":"");
+  st.textContent=d.peak>-1?"That take clipped: move the mic a little further away and record again.":d.lvl<-75?"Very quiet take: is the mic close enough?":`Saved ${d.set>0?"+":""}${d.set} ${t.unit}: ${d.lvl.toFixed(1)} dB, ticking ${d.imp.toFixed(1)}. Change the setting and record the next one.`;
+  $("note").value="";
+}
+function wav(x,sr){const b=new ArrayBuffer(44+x.length*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");v.setUint32(4,36+x.length*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,x.length*2,true);
+  x.forEach((s,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32767,true));return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+
+/* ---------- coach ---------- */
+const STEPS={"Rear|0":[.25,.125],"Rear|1":[.25,.125],"Rear|2":[.25,.125],"Rear|3":[.5,.25],"Front|0":[.5,.25],"Front|1":[.25,.125],"Front|2":[.25,.125],"Front|3":[.5,.25]};
+const WARN={"Rear|2:in":"Before pedalling hard, shift gently to the biggest cog and check the cage stays clear of the spokes.","Rear|1:out":"Check the chain doesn't drop off the smallest cog into the frame.","Front|1:out":"Check the chain doesn't throw off the outside of the big ring.","Front|2:in":"Check the chain doesn't drop inside onto the frame."};
+let C=null;
+function amt(a,u){if(u==="turns"){const m={.125:"an eighth of a turn",.25:"a quarter turn",.5:"half a turn",1:"one full turn"};return m[a]||a+" turns"}return a+(u==="clicks"?(a===1?" click":" clicks"):" mm")}
+function turnOf(t,delta){const g=gfor(t);if(!g)return{dir:delta>0?"in the + direction":"in the − direction",eff:"",acw:delta>0,moves:""};
+  const acw=(delta>0)===(g.plus==="acw"),m=acw?g.acw:g.cw;return{dir:acw?"anti-clockwise":"clockwise",eff:m[0]+": "+m[1].charAt(0).toLowerCase()+m[1].slice(1),acw,moves:(acw?!g.cwOut:g.cwOut)?"out":"in"}}
+const eavg=a=>10*Math.log10(a.reduce((p,l)=>p+10**(l/10),0)/a.length);
+function coachStart(){const t=cur(),k=gkey(t);let [st,mn]=t.unit==="turns"?(STEPS[k]||[.25,.125]):t.unit==="clicks"?[1,1]:[.5,.5];
+  let dir=1;const sets=[...new Set(t.trials.map(x=>x.set))].sort((a,b)=>a-b),pos=+$("set").value||0;
+  if(sets.length>=2&&!t.sample){const b=ranked(t)[0].set;if(b<pos)dir=-1;else if(b>pos)dir=1;else if(b===sets[0])dir=-1;else if(b!==sets[sets.length-1])st=mn}
+  C={phase:"base",t0:null,buf:[],pos,step:st,min:mn,dir,prev:null,flips:0,flat:0,undo:false,lastMove:0,best:null,log:[]};coachShow()}
+function coachShow(){if(!C){$("coach").classList.remove("show");return}const t=cur();$("coach").classList.add("show");
+  const f=v=>(v>0?"+":"")+(+v.toFixed(3))+" "+t.unit;let main,sub,warn="",icon="",btn=true;
+  if(C.phase==="base"||C.phase==="measure"){main=C.phase==="base"?"Listening at your starting point…":"Listening…";sub="Keep pedalling at a steady cadence. This takes about 5 seconds.";btn=false}
+  else if(C.phase==="done"){const b=C.best.pos,d=b-C.pos;btn=false;$("set").value=+b.toFixed(3);
+    if(Math.abs(d)<1e-9){main=`Stop here: ${f(b)} is the quietest spot`;sub="Smaller turns won't make an audible difference. Press Record to log this setting."}
+    else{const tw=turnOf(t,d);main=`Turn back ${amt(Math.abs(d),t.unit)} ${tw.dir} and stop`;sub=`${f(b)} was the quietest spot (${C.best.lvl.toFixed(1)} dB). Go back there, then press Record to log it.`;icon=dial(tw.acw?"acw":"cw",tw.acw?"var(--acw)":"var(--line)")}}
+  else{const d=C.undo?-C.lastMove:C.dir*C.step,tw=turnOf(t,d);main=`Turn ${amt(Math.abs(d),t.unit)} ${tw.dir}`;
+    sub=(C.undo?"That was noisier, so go back. ":"")+(tw.eff?tw.eff+" ":"")+`Then press Done. Setting will be ${f(C.pos+d)}.`;
+    warn=C.undo?"":(WARN[gkey(t)+":"+tw.moves]||"");icon=dial(tw.acw?"acw":"cw",tw.acw?"var(--acw)":"var(--line)")}
+  $("cIcon").innerHTML=icon;$("cMain").textContent=main;$("cSub").textContent=sub;$("cWarn").textContent=warn;$("cDone").style.display=btn?"":"none";
+  $("cHist").textContent=C.log.slice(-4).join(" · ")}
+function onLevel(l,tNow){if(!C||(C.phase!=="base"&&C.phase!=="measure"))return;if(C.t0===null)C.t0=tNow;
+  if(tNow-C.t0>=1.5)C.buf.push(l);if(tNow-C.t0<4.5||C.buf.length<4)return;
+  const lv=eavg(C.buf),f=v=>(v>0?"+":"")+(+v.toFixed(3));C.buf=[];C.t0=null;
+  if(!C.best||lv<C.best.lvl)C.best={pos:C.undo?C.pos-C.lastMove:C.pos,lvl:lv};
+  if(C.phase==="base"){C.prev=lv;C.log.push(`${f(C.pos)}: ${lv.toFixed(1)} dB`);C.phase="wait";coachShow();return}
+  if(C.undo){C.pos-=C.lastMove;C.prev=lv;C.undo=false;C.log.push(`back at ${f(C.pos)}: ${lv.toFixed(1)} dB`);
+    C.dir=-C.dir;C.flips++;if(C.flips>=2){C.step/=2;C.flips=0}
+    C.phase=C.step<C.min-1e-9?"done":"wait";$("set").value=+C.pos.toFixed(3);coachShow();return}
+  const d=lv-C.prev;C.log.push(`${f(C.pos)}: ${lv.toFixed(1)} dB (${d>0?"+":""}${d.toFixed(1)})`);
+  if(d<-.5){C.prev=lv;C.flat=0;C.flips=0}
+  else if(d>.5){C.undo=true}
+  else{C.flat++;C.prev=Math.min(C.prev,lv);C.step/=2;if(C.flat>=2)C.step=0}
+  C.phase=C.step<C.min-1e-9?"done":"wait";$("set").value=+C.pos.toFixed(3);coachShow()}
+function coachDone(){if(!C||C.phase!=="wait")return;if(!C.undo){C.lastMove=C.dir*C.step;C.pos+=C.lastMove}C.phase="measure";C.t0=null;C.buf=[];coachShow()}
+let recording=false,mon=null;
+async function openMic(onBuf){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("none");
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(stream),node=ac.createScriptProcessor(4096,1,1),sink=ac.createGain();sink.gain.value=0;
+  let ring=[],rlen=0,last=0,tAll=0;
+  node.onaudioprocess=e=>{const d=new Float32Array(e.inputBuffer.getChannelData(0));let s=0;for(const v of d)s+=v*v;
+    $("lvl").style.width=Math.min(100,Math.max(0,(10*Math.log10(s/d.length+1e-12)+70)/70*100))+"%";
+    tAll+=d.length/ac.sampleRate;ring.push(d);rlen+=d.length;while(rlen-ring[0].length>ac.sampleRate*1.5){rlen-=ring[0].length;ring.shift()}
+    if(tAll-last>.4&&rlen>=ac.sampleRate){last=tAll;const x=new Float32Array(rlen);let o=0;ring.forEach(c=>{x.set(c,o);o+=c.length});const lv=quickLevel(x,ac.sampleRate);cue(lv,false);onLevel(lv,tAll)}
+    onBuf(d,tAll,ac.sampleRate)};
+  src.connect(node);node.connect(sink);sink.connect(ac.destination);
+  return ()=>{node.disconnect();src.disconnect();stream.getTracks().forEach(t=>t.stop());ac.close();$("lvl").style.width="0"};
+}
+const micFail=()=>{const st=$("status");st.className="status warn";st.textContent="The microphone isn't available here. Open the standalone copy of this page in your browser, or record a voice memo and pick it below."};
+function stopMon(){if(mon){mon();mon=null}C=null;coachShow();const b=$("monBtn");b.classList.remove("on");b.textContent="Live monitor: guide me turn by turn"}
+async function monitor(){
+  if(mon){stopMon();cue(null);return}if(recording)return;
+  try{mon=await openMic(()=>{})}catch(e){micFail();return}
+  coachStart();
+  const b=$("monBtn");b.classList.add("on");b.textContent="Stop monitor";$("status").className="status";$("status").textContent="Follow the turn instructions. Each time you press Done it listens again and says whether to keep going, go back or stop.";
+}
+async function record(){
+  if(recording)return;stopMon();const st=$("status"),btn=$("recBtn");st.className="status";
+  const dur=+$("dur").value,settle=2,chunks=[];let sr=48000;
+  let close;
+  try{close=await openMic((d,tAll,rate)=>{sr=rate;if(tAll>settle)chunks.push(d);const left=Math.ceil(settle+dur-tAll);
+    btn.textContent=tAll<settle?`Settle… ${Math.ceil(settle-tAll)}`:`Recording… ${left}`})}
+  catch(e){micFail();return}
+  recording=true;btn.classList.add("on");
+  await new Promise(r=>setTimeout(r,(settle+dur)*1000+200));
+  close();recording=false;btn.classList.remove("on");btn.textContent="Record";
+  const x=new Float32Array(chunks.reduce((p,c)=>p+c.length,0));let o=0;chunks.forEach(c=>{x.set(c,o);o+=c.length});
+  try{addTrial(analyse(x,sr),wav(x,sr))}catch(e){st.className="status warn";st.textContent=e.message}
+}
+async function fromFile(f){
+  const st=$("status");st.className="status";st.textContent="Analysing "+f.name+"…";
+  try{const ac=new (window.AudioContext||window.webkitAudioContext)(),buf=await ac.decodeAudioData(await f.arrayBuffer());ac.close();
+    addTrial(analyse(buf.getChannelData(0),buf.sampleRate),URL.createObjectURL(f))}
+  catch(e){st.className="status warn";st.textContent=e.message&&e.message.includes("short")?e.message:"Couldn't read that file. Try a .wav, .mp3 or .m4a recording."}
+  $("file").value="";
+}
+function newTest(){const t=cur(),n={id:"t"+Date.now().toString(36),comp:t.comp,adj:t.adj,gear:t.gear,unit:t.unit,trials:[]};
+  state.tests=state.tests.filter(x=>!x.sample);state.tests.unshift(n);state.cur=n.id;selId=null;$("set").value=0;save();render()}
+
+/* ---------- events ---------- */
+$("recBtn").addEventListener("click",record);
+$("monBtn").addEventListener("click",monitor);
+$("cDone").addEventListener("click",coachDone);
+$("cSkip").addEventListener("click",()=>{if(mon)coachStart()});
+$("file").addEventListener("change",e=>{if(e.target.files[0])fromFile(e.target.files[0])});
+$("newTest").addEventListener("click",newTest);
+$("testSel").addEventListener("change",e=>{state.cur=e.target.value;selId=null;save();render()});
+$("comp").addEventListener("change",e=>{const t=cur();t.comp=e.target.value;t.adj=ADJ[t.comp][0];save();render()});
+$("adj").addEventListener("change",e=>{cur().adj=e.target.value;save();render()});
+$("gear").addEventListener("change",e=>{cur().gear=e.target.value.trim();save();render()});
+$("unit").addEventListener("change",e=>{cur().unit=e.target.value;save();render()});
+$("reset").addEventListener("click",e=>{const b=e.target;if(b.dataset.armed){state.tests=state.tests.filter(x=>x!==cur());if(!state.tests.length)state.tests=[sampleTest()];state.cur=state.tests[0].id;selId=null;save();render();b.textContent="Delete this test";delete b.dataset.armed}else{b.dataset.armed=1;b.textContent="Tap again to delete"}});
+let player=null;
+$("tbl").addEventListener("click",e=>{const p=e.target.closest("[data-play]"),d=e.target.closest("[data-del]"),r=e.target.closest("tr[data-id]");
+  if(p){if(player)player.pause();player=new Audio(audioUrls[p.dataset.play]);player.play().catch(()=>{});return}
+  if(d){const t=cur();t.trials=t.trials.filter(x=>x.id!==d.dataset.del);save();render();return}
+  if(r){selId=r.dataset.id;render()}});
+const ro=new ResizeObserver(()=>{drawCurve();drawSpec()});ro.observe($("curveBox"));ro.observe($("spec").parentNode);
+load();
+const inFrame=window.top!==window.self;
+$("micNote").textContent=inFrame?"Inside the Claude viewer the microphone is blocked, so use the file picker with a voice memo, or open the standalone copy in Chrome or Edge to record live.":"Live recording turns off echo cancellation, noise suppression and auto gain so every take is measured the same way.";
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Shhhift",
+  "short_name": "Shhhift",
+  "description": "Tune derailleur indexing and chainline by ear. Created by EclecticBikes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ef",
+  "theme_color": "#f4f3ef",
+  "icons": [
+    { "src": "shhhift-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "shhhift-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
